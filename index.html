@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ef">
+  <meta name="description" content="Bed Time Oman — bedding and blankets, with delivery across Oman. Contact us for orders and details.">
+  <title>Bed Time Oman | Make room for rest</title>
+  <style>
+    :root {
+      --ink: #292421;
+      --muted: #77706a;
+      --paper: #f8f4ef;
+      --white: #fffdfa;
+      --rose: #e8b3a8;
+      --rose-dark: #a45f57;
+      --sand: #e9ded1;
+      --line: #e7ddd3;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { height: 100vh; height: 100svh; overflow: hidden; margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #aa645d; outline-offset: 4px; }
+    .wrap { width: min(1190px, calc(100% - 72px)); margin: auto; }
+    .topline { background: #e9b5aa; text-align: center; padding: 10px 16px; font-size: 11px; letter-spacing: .08em; }
+    header { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .header-inner { height: 82px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; background: #fff; border: 1px solid #e7c9bd; border-radius: 50%; color: var(--rose-dark); font-size: 22px; }
+    .brand-name { font: 500 23px/1 var(--serif); letter-spacing: .035em; }
+    .brand-sub { display: block; margin-top: 5px; font-size: 8px; letter-spacing: .25em; color: var(--muted); }
+    nav { display: flex; align-items: center; gap: 30px; font-size: 12px; }
+    nav a:not(.nav-button):hover { color: var(--rose-dark); }
+    .nav-button { padding: 13px 18px; background: var(--ink); color: white; border-radius: 2px; }
+    .hero { height: calc(100svh - 350px); min-height: 0; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 54px; padding-top: 18px; padding-bottom: 18px; }
+    .eyebrow { margin: 0 0 22px; color: var(--rose-dark); font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 22px; font: 400 clamp(56px, 6vw, 82px)/1.02 var(--serif); letter-spacing: -.045em; }
+    h1 em, h2 em { color: var(--rose-dark); font-weight: 400; }
+    .hero-copy > p:not(.eyebrow) { max-width: 430px; margin-bottom: 22px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button { min-height: 49px; display: inline-flex; gap: 22px; align-items: center; justify-content: center; padding: 0 19px; background: var(--ink); color: white; font-size: 11px; font-weight: 700; letter-spacing: .06em; transition: background .2s, transform .2s; }
+    .button:hover { background: var(--rose-dark); transform: translateY(-2px); }
+    .button-light { background: transparent; color: var(--ink); border: 1px solid #cfc0b4; }
+    .button-light:hover { color: white; }
+    .arrow { font-size: 18px; font-weight: 400; }
+    .feature-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
+    .feature-pills span { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #e6d7cd; border-radius: 30px; background: #fffdfa; color: #665a53; font-size: 9px; letter-spacing: .025em; }
+    .feature-pills i { color: var(--rose-dark); font-size: 11px; font-style: normal; }
+    .art { position: relative; height: min(390px, calc(100svh - 250px)); min-height: 300px; overflow: hidden; background: #eee2d8; box-shadow: 0 24px 70px #735c4b20; }
+    .art::before { content: ""; position: absolute; width: 360px; height: 360px; right: -60px; top: -95px; background: #e4b7aa; border-radius: 50%; opacity: .7; }
+    .art::after { content: ""; position: absolute; width: 260px; height: 260px; bottom: -155px; left: -40px; background: #d7bda7; border-radius: 50%; opacity: .75; }
+    .sun { position: absolute; right: 59px; top: 50px; width: 70px; height: 70px; border-radius: 50%; background: #fbf0d7; }
+    .headboard { position: absolute; left: 8%; right: 8%; bottom: 116px; height: 175px; background: #b98575; border-radius: 38px 38px 0 0; }
+    .bed { position: absolute; z-index: 1; left: 12%; right: 9%; bottom: 87px; height: 142px; border-radius: 14px 14px 4px 4px; background: #fffaf3; box-shadow: 0 19px 25px #79594b22; }
+    .mattress { position: absolute; inset: 49px 0 0; background: #d9b8a8; border-radius: 10px 10px 3px 3px; }
+    .pillow { position: absolute; z-index: 2; top: 23px; width: 27%; height: 58px; background: #fffdfa; border-radius: 18px 18px 8px 8px; box-shadow: 0 4px 8px #70544318; }
+    .pillow.one { left: 15%; transform: rotate(-4deg); }
+    .pillow.two { left: 45%; transform: rotate(4deg); }
+    .duvet { position: absolute; z-index: 3; left: 7%; right: 7%; top: 66px; height: 70px; border-radius: 30px 30px 5px 5px; background: repeating-linear-gradient(90deg, #e7d0bc 0 38px, #e3c9b3 39px 40px); clip-path: polygon(0 13%, 44% 0, 100% 20%, 100% 100%, 0 100%); }
+    .bed-base { position: absolute; z-index: 1; left: 15%; right: 12%; bottom: 58px; height: 29px; background: #886b5d; }
+    .leg { position: absolute; z-index: 1; bottom: 37px; width: 10px; height: 22px; background: #806351; }
+    .leg.left { left: 18%; } .leg.right { right: 16%; }
+    .art-label { position: absolute; z-index: 4; left: 24px; top: 24px; color: #684c42; font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+    .art-note { position: absolute; z-index: 4; bottom: 19px; right: 22px; color: #71594b; font: italic 15px var(--serif); }
+    .art-stamp { position: absolute; z-index: 4; top: 22px; right: 22px; padding: 9px 12px; border: 1px solid #8e65574d; border-radius: 50%; background: #fffaf0e8; color: #76594d; font: italic 11px/1.35 var(--serif); text-align: center; transform: rotate(9deg); }
+    .band { background: #75645a; color: #fffaf3; }
+    .band-inner { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .band p { margin: 0; font: italic 18px var(--serif); }
+    .band span { color: #f1d9c8; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .section { padding: 95px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 35px; }
+    .section-head h2, .delivery h2 { margin: 0; font: 400 clamp(39px, 4.5vw, 58px)/1.1 var(--serif); letter-spacing: -.035em; }
+    .section-desc { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .products { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .product { background: var(--white); }
+    .product-visual { position: relative; height: 270px; overflow: hidden; display: grid; place-items: center; }
+    .product:first-child .product-visual { background: #ead9ce; }
+    .product:last-child .product-visual { background: #e2dce7; }
+    .fold { width: 66%; height: 61%; position: relative; transform: rotate(-7deg); border-radius: 7px; background: repeating-linear-gradient(0deg,#f9f4e9 0 22px,#dbc4b2 23px 26px); box-shadow: 10px 20px 24px #705c4b26; }
+    .fold::before { content: ""; position: absolute; left: 8%; top: -19px; width: 42%; height: 45px; border-radius: 14px 14px 4px 4px; background: #fffaf2; box-shadow: 3px 4px 9px #705c4b18; }
+    .product:last-child .fold { width: 59%; height: 66%; border-radius: 48% 48% 10px 10px; transform: rotate(6deg); background: repeating-linear-gradient(120deg,#eee7ef 0 26px,#d2c2d5 27px 31px); }
+    .product:last-child .fold::before { display: none; }
+    .product-label { position: absolute; left: 18px; top: 18px; padding: 8px 10px; background: #fffaf3e8; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .product-info { padding: 23px 25px 26px; }
+    .product-info h3 { margin-bottom: 8px; font: 400 25px var(--serif); }
+    .product-info p { margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .delivery { background: #eee5db; }
+    .delivery-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 35px; }
+    .delivery p { max-width: 510px; margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .contact { text-align: center; background: var(--white); }
+    .contact h2 { margin-bottom: 14px; font: 400 clamp(40px, 5vw, 62px)/1.1 var(--serif); }
+    .contact > .wrap > p:not(.eyebrow) { max-width: 470px; margin: 0 auto 25px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .contact .actions { justify-content: center; }
+    footer { padding: 35px 0; background: #2e2824; color: #f9f2ea; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-inner p { margin: 0; color: #d0c3b9; font-size: 10px; }
+    .footer-inner a { color: #f0c7b9; font-size: 11px; }
+    .band, #collection, #delivery, #contact, footer { display: none; }
+    .bottom-rail { position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; min-height: 56px; padding: 0 max(36px, calc((100vw - 1190px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #302925; color: #fffaf3; }
+    .rail-items { display: flex; align-items: center; gap: 26px; }
+    .rail-items span { color: #ead9cc; font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+    .rail-items b { margin-right: 7px; color: #efb8a8; font-size: 13px; font-weight: 400; }
+    .rail-contact { color: #fffaf3; font-size: 10px; }
+    .rail-contact strong { color: #efb8a8; font-weight: 500; }
+    .edge-frame { position: fixed; z-index: 8; inset: 13px; border: 1px solid #c98d7a55; pointer-events: none; }
+    .edge-frame::before { content: ""; position: absolute; inset: 4px; border: 1px solid #c98d7a24; }
+    .edge-corner { position: absolute; width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid #c98d7a8c; border-radius: 50%; background: var(--paper); color: var(--rose-dark); font-size: 12px; }
+    .edge-corner.tl { top: -12px; left: -12px; }
+    .edge-corner.tr { top: -12px; right: -12px; }
+    .edge-corner.bl { bottom: -12px; left: -12px; }
+    .edge-corner.br { right: -12px; bottom: -12px; }
+    .edge-label { display: none; position: absolute; top: 50%; color: #a47e6f; font-size: 8px; letter-spacing: .22em; writing-mode: vertical-rl; }
+    .edge-label.left { left: 7px; transform: translateY(-50%) rotate(180deg); }
+    .edge-label.right { right: 7px; transform: translateY(-50%); }
+    .essentials { width: min(1190px, calc(100% - 72px)); height: 122px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .essential-card { min-width: 0; display: flex; align-items: center; gap: 15px; padding: 14px; border: 1px solid #e8ddd3; background: #fffdfa; }
+    .essential-visual { position: relative; width: 76px; height: 82px; flex: 0 0 76px; overflow: hidden; display: grid; place-items: center; }
+    .essential-card:nth-child(1) .essential-visual { background: #efdfd3; }
+    .essential-card:nth-child(2) .essential-visual { background: #e7dfe9; }
+    .essential-card:nth-child(3) .essential-visual { background: #e8e4d7; }
+    .mini-bed { position: relative; width: 52px; height: 32px; border-radius: 6px 6px 2px 2px; background: #fffaf3; box-shadow: 0 5px 8px #735c4b22; }
+    .mini-bed::before { content: ""; position: absolute; left: 6px; top: 5px; width: 17px; height: 10px; border-radius: 5px; background: #e5c4b4; box-shadow: 20px 0 #e5c4b4; }
+    .mini-bed::after { content: ""; position: absolute; inset: 18px 0 0; background: #c58f80; }
+    .mini-blanket { width: 46px; height: 44px; transform: rotate(-8deg); background: repeating-linear-gradient(0deg,#faf5ee 0 8px,#cdb6c6 9px 12px); box-shadow: 4px 7px 10px #735c4b22; }
+    .mini-delivery { color: #9c6759; font-size: 35px; }
+    .essential-copy small { display: block; margin-bottom: 6px; color: #9a6b60; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .essential-copy strong { display: block; margin-bottom: 4px; font: 400 17px var(--serif); }
+    .essential-copy span { display: block; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    @media (max-width: 780px) {
+      .wrap { width: calc(100% - 44px); }
+      .hero { height: calc(100svh - 142px); gap: 30px; padding-top: 18px; padding-bottom: 18px; }
+      .art { height: min(380px, calc(100svh - 200px)); min-height: 260px; }
+      .bottom-rail, .essentials { display: none; }
+      .edge-frame { inset: 8px; }
+      .edge-frame::before, .edge-label { display: none; }
+      .edge-corner { width: 17px; height: 17px; font-size: 9px; }
+      .edge-corner.tl { top: -9px; left: -9px; }
+      .edge-corner.tr { top: -9px; right: -9px; }
+      .edge-corner.bl { bottom: -9px; left: -9px; }
+      .edge-corner.br { right: -9px; bottom: -9px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 34px); }
+      .header-inner { height: 72px; }
+      nav { gap: 10px; }
+      nav a:not(.nav-button) { display: none; }
+      .nav-button { padding: 12px 13px; font-size: 10px; white-space: nowrap; }
+      .brand-name { font-size: 20px; }
+      .hero { height: calc(100svh - 126px); grid-template-columns: 1fr; align-content: center; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+      .eyebrow { margin-bottom: 12px; font-size: 9px; }
+      h1 { margin-bottom: 12px; font-size: clamp(48px, 13vw, 64px); }
+      .hero-copy > p:not(.eyebrow) { margin-bottom: 15px; font-size: 12px; line-height: 1.55; }
+      .actions { gap: 8px; }
+      .button { min-height: 42px; gap: 12px; padding: 0 12px; font-size: 10px; }
+      .feature-pills { gap: 5px; margin-top: 12px; }
+      .feature-pills span { padding: 7px 8px; gap: 5px; font-size: 8px; }
+      .art { height: clamp(125px, 21vh, 175px); min-height: 0; }
+      .art::before { width: 180px; height: 180px; right: -40px; top: -70px; }
+      .art::after { width: 130px; height: 130px; bottom: -90px; }
+      .sun { width: 35px; height: 35px; right: 30px; top: 24px; }
+      .art-label { left: 12px; top: 12px; font-size: 7px; }
+      .art-note { right: 12px; bottom: 9px; font-size: 11px; }
+      .art-stamp { top: 10px; right: 11px; padding: 5px 7px; font-size: 8px; }
+      .headboard { height: 66px; bottom: 48px; }
+      .bed { height: 65px; bottom: 32px; border-radius: 8px 8px 3px 3px; }
+      .mattress { inset: 23px 0 0; }
+      .pillow { top: 10px; height: 26px; border-radius: 9px 9px 4px 4px; }
+      .duvet { top: 34px; height: 28px; }
+      .bed-base { bottom: 20px; height: 12px; }
+      .leg { bottom: 10px; height: 10px; width: 6px; }
+      .band, #collection, #delivery, #contact, footer { display: none; }
+    }
+    @media (max-height: 660px) {
+      .topline { padding-top: 6px; padding-bottom: 6px; font-size: 9px; }
+      .header-inner { height: 62px; }
+      .brand-mark { width: 34px; height: 34px; font-size: 18px; }
+      .hero { height: calc(100svh - 166px); }
+      .feature-pills { margin-top: 8px; }
+      .art { height: min(300px, calc(100svh - 160px)); min-height: 200px; }
+      .bottom-rail { display: none; }
+    }
+    @media (min-width: 1100px) {
+      .edge-label { display: block; }
+    }
+    @media (max-width: 620px) and (max-height: 760px) {
+      .hero { height: calc(100svh - 108px); gap: 10px; }
+      .art { height: clamp(105px, 17vh, 140px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="edge-frame" aria-hidden="true">
+    <span class="edge-corner tl">✦</span><span class="edge-corner tr">✦</span>
+    <span class="edge-corner bl">✦</span><span class="edge-corner br">✦</span>
+    <span class="edge-label left">REST &nbsp; · &nbsp; RESET &nbsp; · &nbsp; REPEAT</span>
+    <span class="edge-label right">BED TIME OMAN &nbsp; · &nbsp; EST. EVERY EVENING</span>
+  </div>
+  <div class="topline" lang="ar" dir="rtl">توصيل لجميع محافظات سلطنة عُمان &nbsp; · &nbsp; Delivery across Oman</div>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Bed Time Oman home">
+        <span class="brand-mark" aria-hidden="true">☾</span>
+        <span><span class="brand-name">Bed Time Oman</span><span class="brand-sub">BEDDING &amp; BLANKETS</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="tel:+96893337404">Call +968 9333 7404</a>
+        <a class="nav-button" href="https://wa.me/96893337404?text=Hello%20Bed%20Time%20Oman%2C%20I%27d%20like%20to%20ask%20about%20your%20products." target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">&nearr;</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">A softer kind of everyday</p>
+        <h1>Make room<br>for <em>rest.</em></h1>
+        <p>Discover bedding and blankets made to bring a little more comfort to your home. Browse the latest from Bed Time Oman and message us to ask about an order.</p>
+        <div class="actions">
+          <a class="button" href="tel:+96893337404">Call +968 9333 7404 <span class="arrow" aria-hidden="true">&nearr;</span></a>
+          <a class="button button-light" href="https://www.instagram.com/bed.time.oman/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow" aria-hidden="true">&nearr;</span></a>
+        </div>
+        <div class="feature-pills" aria-label="Bedding, blankets, and delivery across Oman">
+          <span><i aria-hidden="true">✦</i> Bedding sets</span>
+          <span><i aria-hidden="true">✦</i> Blankets</span>
+          <span><i aria-hidden="true">✦</i> Oman-wide delivery</span>
+        </div>
+      </div>
+      <div class="art" role="img" aria-label="Illustration of a bed with soft pillows and a warm duvet">
+        <span class="art-label">A LITTLE COMFORT, EVERY NIGHT</span><span class="sun"></span>
+        <span class="art-stamp">soft<br>sleep<br>club</span>
+        <div class="headboard"></div><div class="bed"><span class="pillow one"></span><span class="pillow two"></span><span class="duvet"></span><span class="mattress"></span></div>
+        <div class="bed-base"></div><span class="leg left"></span><span class="leg right"></span>
+        <span class="art-note">Find your new favorite.</span>
+      </div>
+    </section>
+    <div class="band"><div class="wrap band-inner"><p>Soft textures. Slower evenings. Better rest.</p><span>Bed Time Oman &nbsp; · &nbsp; bedtime, made better</span></div></div>
+    <section class="essentials" aria-label="Bed Time Oman products and delivery">
+      <article class="essential-card">
+        <div class="essential-visual" aria-hidden="true"><div class="mini-bed"></div></div>
+        <div class="essential-copy"><small>01 / BEDROOM</small><strong>Bedding sets</strong><span>Ask about available styles and sizes.</span></div>
+      </article>
+      <article class="essential-card">
+        <div class="essential-visual" aria-hidden="true"><div class="mini-blanket"></div></div>
+        <div class="essential-copy"><small>02 / COMFORT</small><strong>Blankets</strong><span>Find a cozy layer for your home.</span></div>
+      </article>
+      <article class="essential-card">
+        <div class="essential-visual" aria-hidden="true"><div class="mini-delivery">⌖</div></div>
+        <div class="essential-copy"><small>03 / OMAN</small><strong>Delivery across Oman</strong><span>Message us to ask about your area.</span></div>
+      </article>
+    </section>
+    <section class="section delivery" id="delivery">
+      <div class="wrap delivery-inner">
+        <div>
+          <p class="eyebrow">From our page to your home</p>
+          <h2>Comfort, delivered<br><em>across Oman.</em></h2>
+          <p>Bed Time Oman’s Instagram profile mentions delivery across the governorates. Message the team to confirm delivery details for your area and order.</p>
+        </div>
+        <a class="button" href="https://wa.me/96893337404?text=Hello%20Bed%20Time%20Oman%2C%20I%27d%20like%20to%20ask%20about%20delivery." target="_blank" rel="noopener noreferrer">Ask about delivery <span class="arrow" aria-hidden="true">&nearr;</span></a>
+      </div>
+    </section>
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <p class="eyebrow">Questions or ready to order?</p>
+        <h2>Say hello to <em>Bed Time.</em></h2>
+        <p>Call, WhatsApp, or visit us on Instagram to ask about products, sizes, availability, and delivery.</p>
+        <div class="actions">
+          <a class="button" href="tel:+96893337404">Call +968 9333 7404 <span class="arrow" aria-hidden="true">&nearr;</span></a>
+          <a class="button button-light" href="https://wa.me/96893337404" target="_blank" rel="noopener noreferrer">WhatsApp <span class="arrow" aria-hidden="true">&nearr;</span></a>
+          <a class="button button-light" href="https://www.instagram.com/bed.time.oman/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow" aria-hidden="true">&nearr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="bottom-rail" aria-label="Product highlights and contact">
+    <div class="rail-items"><span><b>✦</b>Bedding sets</span><span><b>✦</b>Blankets</span><span><b>✦</b>Delivery across Oman</span></div>
+    <a class="rail-contact" href="https://www.instagram.com/bed.time.oman/" target="_blank" rel="noopener noreferrer">Questions? <strong>@bed.time.oman &nearr;</strong></a>
+  </div>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Bed Time Oman &nbsp; · &nbsp; Bedding &amp; blankets</p>
+      <a href="https://www.instagram.com/bed.time.oman/" target="_blank" rel="noopener noreferrer">@bed.time.oman &nearr;</a>
+    </div>
+  </footer>
+</body>
+</html>
