@@ -53,22 +53,24 @@
     .feature-pills span { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #e6d7cd; border-radius: 30px; background: #fffdfa; color: #665a53; font-size: 9px; letter-spacing: .025em; }
     .feature-pills i { color: var(--rose-dark); font-size: 11px; font-style: normal; }
     .art { position: relative; height: min(390px, calc(100svh - 250px)); min-height: 300px; overflow: hidden; background: #eee2d8; box-shadow: 0 24px 70px #735c4b20; }
-    .art::before { content: ""; position: absolute; width: 360px; height: 360px; right: -60px; top: -95px; background: #e4b7aa; border-radius: 50%; opacity: .7; }
-    .art::after { content: ""; position: absolute; width: 260px; height: 260px; bottom: -155px; left: -40px; background: #d7bda7; border-radius: 50%; opacity: .75; }
-    .sun { position: absolute; right: 59px; top: 50px; width: 70px; height: 70px; border-radius: 50%; background: #fbf0d7; }
-    .headboard { position: absolute; left: 8%; right: 8%; bottom: 116px; height: 175px; background: #b98575; border-radius: 38px 38px 0 0; }
-    .bed { position: absolute; z-index: 1; left: 12%; right: 9%; bottom: 87px; height: 142px; border-radius: 14px 14px 4px 4px; background: #fffaf3; box-shadow: 0 19px 25px #79594b22; }
-    .mattress { position: absolute; inset: 49px 0 0; background: #d9b8a8; border-radius: 10px 10px 3px 3px; }
-    .pillow { position: absolute; z-index: 2; top: 23px; width: 27%; height: 58px; background: #fffdfa; border-radius: 18px 18px 8px 8px; box-shadow: 0 4px 8px #70544318; }
-    .pillow.one { left: 15%; transform: rotate(-4deg); }
-    .pillow.two { left: 45%; transform: rotate(4deg); }
-    .duvet { position: absolute; z-index: 3; left: 7%; right: 7%; top: 66px; height: 70px; border-radius: 30px 30px 5px 5px; background: repeating-linear-gradient(90deg, #e7d0bc 0 38px, #e3c9b3 39px 40px); clip-path: polygon(0 13%, 44% 0, 100% 20%, 100% 100%, 0 100%); }
-    .bed-base { position: absolute; z-index: 1; left: 15%; right: 12%; bottom: 58px; height: 29px; background: #886b5d; }
-    .leg { position: absolute; z-index: 1; bottom: 37px; width: 10px; height: 22px; background: #806351; }
-    .leg.left { left: 18%; } .leg.right { right: 16%; }
-    .art-label { position: absolute; z-index: 4; left: 24px; top: 24px; color: #684c42; font-size: 9px; font-weight: 700; letter-spacing: .18em; }
-    .art-note { position: absolute; z-index: 4; bottom: 19px; right: 22px; color: #71594b; font: italic 15px var(--serif); }
-    .art-stamp { position: absolute; z-index: 4; top: 22px; right: 22px; padding: 9px 12px; border: 1px solid #8e65574d; border-radius: 50%; background: #fffaf0e8; color: #76594d; font: italic 11px/1.35 var(--serif); text-align: center; transform: rotate(9deg); }
+    .photo-slide { position: absolute; inset: 0; margin: 0; overflow: hidden; opacity: 0; animation: show-photo 48s step-end infinite; }
+    .photo-slide:first-of-type { opacity: 1; }
+    .photo-slide:nth-of-type(2) { animation-delay: 8s; }
+    .photo-slide:nth-of-type(3) { animation-delay: 16s; }
+    .photo-slide:nth-of-type(4) { animation-delay: 24s; }
+    .photo-slide:nth-of-type(5) { animation-delay: 32s; }
+    .photo-slide:nth-of-type(6) { animation-delay: 40s; }
+    .photo-slide::before { content: ""; position: absolute; inset: -20px; background: linear-gradient(#f6e8df77, #4a3b3988), var(--photo) center / cover; filter: blur(14px); }
+    .photo-slide img { position: relative; width: 100%; height: 100%; display: block; object-fit: contain; }
+    .photo-slide figcaption { position: absolute; left: 18px; bottom: 16px; padding: 9px 12px; background: #fffaf3ee; color: #684c42; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    @keyframes show-photo { 0% { opacity: 1; } 16.6667%, 100% { opacity: 0; } }
+    .photo-pause { position: absolute; z-index: 5; right: 16px; bottom: 16px; }
+    .photo-pause input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .photo-pause label { display: block; padding: 9px 12px; background: #fffaf3ee; color: #684c42; cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+    .photo-pause input:focus-visible + label { outline: 3px solid #aa645d; outline-offset: 3px; }
+    .photo-pause .resume-text, .photo-pause input:checked + label .pause-text { display: none; }
+    .photo-pause input:checked + label .resume-text { display: inline; }
+    .art:has(.photo-pause input:checked) .photo-slide { animation-play-state: paused; }
     .band { background: #75645a; color: #fffaf3; }
     .band-inner { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
     .band p { margin: 0; font: italic 18px var(--serif); }
@@ -161,19 +163,9 @@
       .feature-pills { gap: 5px; margin-top: 12px; }
       .feature-pills span { padding: 7px 8px; gap: 5px; font-size: 8px; }
       .art { height: clamp(125px, 21vh, 175px); min-height: 0; }
-      .art::before { width: 180px; height: 180px; right: -40px; top: -70px; }
-      .art::after { width: 130px; height: 130px; bottom: -90px; }
-      .sun { width: 35px; height: 35px; right: 30px; top: 24px; }
-      .art-label { left: 12px; top: 12px; font-size: 7px; }
-      .art-note { right: 12px; bottom: 9px; font-size: 11px; }
-      .art-stamp { top: 10px; right: 11px; padding: 5px 7px; font-size: 8px; }
-      .headboard { height: 66px; bottom: 48px; }
-      .bed { height: 65px; bottom: 32px; border-radius: 8px 8px 3px 3px; }
-      .mattress { inset: 23px 0 0; }
-      .pillow { top: 10px; height: 26px; border-radius: 9px 9px 4px 4px; }
-      .duvet { top: 34px; height: 28px; }
-      .bed-base { bottom: 20px; height: 12px; }
-      .leg { bottom: 10px; height: 10px; width: 6px; }
+      .photo-slide figcaption { left: 8px; bottom: 8px; padding: 6px 8px; font-size: 8px; }
+      .photo-pause { right: 8px; bottom: 8px; }
+      .photo-pause label { padding: 6px 8px; font-size: 8px; }
       .band, #collection, #delivery, #contact, footer { display: none; }
     }
     @media (max-height: 660px) {
@@ -190,10 +182,12 @@
     }
     @media (max-width: 620px) and (max-height: 760px) {
       .hero { height: calc(100svh - 108px); gap: 10px; }
-      .art { height: clamp(105px, 17vh, 140px); }
+      .art { height: clamp(105px, 17vh, 140px); min-height: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .photo-slide { animation: none; }
+      .photo-pause { display: none; }
     }
   </style>
 </head>
@@ -233,12 +227,17 @@
           <span><i aria-hidden="true">✦</i> Oman-wide delivery</span>
         </div>
       </div>
-      <div class="art" role="img" aria-label="Illustration of a bed with soft pillows and a warm duvet">
-        <span class="art-label">A LITTLE COMFORT, EVERY NIGHT</span><span class="sun"></span>
-        <span class="art-stamp">soft<br>sleep<br>club</span>
-        <div class="headboard"></div><div class="bed"><span class="pillow one"></span><span class="pillow two"></span><span class="duvet"></span><span class="mattress"></span></div>
-        <div class="bed-base"></div><span class="leg left"></span><span class="leg right"></span>
-        <span class="art-note">Find your new favorite.</span>
+      <div class="art" role="region" aria-label="Photos of adult and children's bedding">
+        <figure class="photo-slide" style="--photo: url('adult-1.jpg')"><img src="adult-1.jpg" alt="Dark blue bedding on a bed"><figcaption>Adult bedding</figcaption></figure>
+        <figure class="photo-slide" style="--photo: url('kids-1.jpg')"><img src="kids-1.jpg" alt="Children's superhero bedding"><figcaption>Kids' bedding</figcaption></figure>
+        <figure class="photo-slide" style="--photo: url('adult-2.jpg')"><img src="adult-2.jpg" alt="Cream and gold floral bedding"><figcaption>Adult bedding</figcaption></figure>
+        <figure class="photo-slide" style="--photo: url('kids-2.jpg')"><img src="kids-2.jpg" alt="Children's unicorn bedding"><figcaption>Kids' bedding</figcaption></figure>
+        <figure class="photo-slide" style="--photo: url('adult-3.jpg')"><img src="adult-3.jpg" alt="Blush floral bedding"><figcaption>Adult bedding</figcaption></figure>
+        <figure class="photo-slide" style="--photo: url('kids-3.jpg')"><img src="kids-3.jpg" alt="Children's pink character bedding"><figcaption>Kids' bedding</figcaption></figure>
+        <div class="photo-pause">
+          <input type="checkbox" id="pause-photos">
+          <label for="pause-photos"><span class="pause-text">Pause photos</span><span class="resume-text">Resume photos</span></label>
+        </div>
       </div>
     </section>
     <div class="band"><div class="wrap band-inner"><p>Soft textures. Slower evenings. Better rest.</p><span>Bed Time Oman &nbsp; · &nbsp; bedtime, made better</span></div></div>
